@@ -1,0 +1,114 @@
+{
+  "appPolicies" : {
+    "eula" : "",
+    "policies" : [
+      {
+        "locale" : "en_US",
+        "policyText" : "",
+        "policyURL" : ""
+      }
+    ]
+  },
+  "identifier" : "550A0419",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+
+  ],
+  "settings" : {
+    "_applicationInternalID" : "6759267275",
+    "_askToBuyEnabled" : false,
+    "_billingGracePeriodEnabled" : false,
+    "_billingIssuesEnabled" : false,
+    "_developerTeamID" : "GYYZ6MPM98",
+    "_disableDialogs" : false,
+    "_failTransactionsEnabled" : false,
+    "_lastSynchronizedDate" : 792994153.919433,
+    "_locale" : "en_US",
+    "_renewalBillingIssuesEnabled" : false,
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+
+    ],
+    "_timeRate" : 0
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "21937183",
+      "localizations" : [
+
+      ],
+      "name" : "PhoneXYZ Full Access Subscriptions",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+            {
+              "internalID" : "8C1E6E0C",
+              "numberOfPeriods" : 1,
+              "offerID" : "seven_day_free_trial",
+              "paymentMode" : "free",
+              "referenceName" : "7 Day Free Trial",
+              "subscriptionPeriod" : "P1W"
+            }
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "4.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6759272128",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Unlimited phone lookups + scam reporting tools",
+              "displayName" : "PhoneXYZ Monthly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "phoneXYZ_monthly_subscription",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Monthly Subscription",
+          "subscriptionGroupID" : "21937183",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "44.99",
+          "familyShareable" : false,
+          "groupNumber" : 2,
+          "internalID" : "6759272010",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Unlimited phone lookups + scam reporting tools",
+              "displayName" : "PhoneXYZ Yearly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "phoneXYZ_yearly_subscription",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Yearly Subscription",
+          "subscriptionGroupID" : "21937183",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}
