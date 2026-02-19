@@ -16,11 +16,11 @@ struct PaywallView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
 
-                    Text("PhoneXYZ")
+                    Text("app_name")
                         .font(.system(size: 40, weight: .bold))
                         .padding(.top, 8)
 
-                    Text("Know who’s calling.")
+                    Text("paywall_tagline")
                         .font(.title2)
 
                     VStack(alignment: .leading, spacing: 10) {

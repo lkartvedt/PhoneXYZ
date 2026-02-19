@@ -74,9 +74,6 @@
             ReferencedContainer = "container:PhoneXYZ.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
-      <StoreKitConfigurationFileReference
-         identifier = "../../PhoneXYZ/Resources/PhoneXYZ.storekit">
-      </StoreKitConfigurationFileReference>
    </LaunchAction>
    <ProfileAction
       buildConfiguration = "Release"

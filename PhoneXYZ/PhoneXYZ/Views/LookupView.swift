@@ -16,6 +16,9 @@ struct LookupView: View {
     @State private var localNumber: String = ""
     @State private var lastLookupE164: String?
     
+    @State private var friendlyLocation: String?
+    private let resolver = LocationResolver()
+
     @State private var isLoading = false
     @State private var result: NumverifyResult?
     @State private var errorText: String?
@@ -34,7 +37,7 @@ struct LookupView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     
-                    Text("Enter a phone number")
+                    Text("enter_phone")
                         .font(.title2).bold()
                     
                     HStack(spacing: 12) {
@@ -68,7 +71,7 @@ struct LookupView: View {
                     } label: {
                         HStack {
                             Spacer()
-                            Text(isLoading ? "Looking up…" : "Look Up")
+                            Text(isLoading ? "Looking up…" : "look_up_button")
                                 .font(.system(size: 24, weight: .bold))
                             Spacer()
                         }
@@ -86,12 +89,12 @@ struct LookupView: View {
                     
                     
                     if let r = result {
-                        ResultCard(result: r)
-                        
+                        ResultCard(result: r, friendlyLocation: friendlyLocation)
+
                         Button {
                             showReportSheet = true
                         } label: {
-                            Text("Report This Number")
+                            Text("report_this_number")
                                 .font(.system(size: 22, weight: .bold))
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 14)
@@ -105,7 +108,7 @@ struct LookupView: View {
                 .padding(20)
             }
             .hideKeyboardOnTapOrDrag()
-            .navigationTitle("Lookup")
+            .navigationTitle("look_up_title")
             .sheet(isPresented: $showCountryPicker) {
                 CountryPickerView(
                     selected: $selectedCountry
@@ -136,7 +139,7 @@ struct LookupView: View {
         localNumber = digits
 
         if digits.isEmpty {
-            errorText = "Please enter a phone number."
+            errorText = "enter_phone_number_str"
             lastLookupE164 = nil
             return
         }
@@ -155,6 +158,13 @@ struct LookupView: View {
             }
 
             result = r
+            
+            friendlyLocation = await resolver.friendlyPlace(
+                locationRaw: r.location,
+                countryName: r.country_name,
+                countryCode: r.country_code
+            )
+
         } catch {
             errorText = "Please double check the phone number was entered correctly.\n\nNumber used: \(e164)"
         }
@@ -177,6 +187,7 @@ extension View {
 
 private struct ResultCard: View {
     let result: NumverifyResult
+    let friendlyLocation: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -184,12 +195,12 @@ private struct ResultCard: View {
                 .font(.title2).bold()
 
             row("Number", result.international_format ?? result.number)
-            row("Location", result.location)
+            row("Location", friendlyLocation ?? result.location)
             row("Carrier", result.carrier)
             row("Line Type", result.line_type)
 
-            Text("Tip: If you don’t recognize it, consider reporting it.")
-                .font(.title3)
+            Text("location_disclosure")
+                .font(.caption)
                 .foregroundStyle(.secondary)
                 .padding(.top, 6)
         }
@@ -241,11 +252,11 @@ private struct CountryPickerView: View {
                     .font(.system(size: 20))
                 }
             }
-            .navigationTitle("Country Code")
-            .searchable(text: $searchText, prompt: "Search country or code")
+            .navigationTitle("country_code")
+            .searchable(text: $searchText, prompt: "search_country_code")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done") { dismiss() }
+                    Button("done_button") { dismiss() }
                 }
             }
         }

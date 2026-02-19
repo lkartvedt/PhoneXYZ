@@ -17,20 +17,20 @@ struct ImpactView: View {
             List {
                 Section {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("You’ve helped protect others.")
+                        Text("impact_helped_protect_others")
                             .font(.title2).bold()
 
                         Text("Total reports filed: \(records.count)")
                             .font(.title3)
 
-                        Text("Thank you for taking action — every report matters.")
+                        Text("thank_you_for_taking_action")
                             .font(.title3)
                             .foregroundStyle(.secondary)
                     }
                     .padding(.vertical, 6)
                 }
 
-                Section("Most Reported Numbers") {
+                Section("most_reported_numbers") {
                     ForEach(topNumbers, id: \.number) { item in
                         NavigationLink {
                             NumberHistoryView(number: item.number)
@@ -47,13 +47,13 @@ struct ImpactView: View {
                     }
 
                     if topNumbers.isEmpty {
-                        Text("No reports yet. When you report a number, it will appear here.")
+                        Text("no_reports_yet")
                             .font(.title3)
                             .foregroundStyle(.secondary)
                     }
                 }
 
-                Section("Recent Reports") {
+                Section("recent_reports") {
                     ForEach(records.prefix(15), id: \.id) { r in
                         VStack(alignment: .leading, spacing: 6) {
                             Text(r.calledFromNumber)
@@ -66,7 +66,7 @@ struct ImpactView: View {
                     }
                 }
             }
-            .navigationTitle("Impact")
+            .navigationTitle("impact_tab_title")
         }
     }
 
@@ -114,6 +114,6 @@ private struct NumberHistoryView: View {
                 .padding(.vertical, 4)
             }
         }
-        .navigationTitle("History")
+        .navigationTitle("history_title")
     }
 }

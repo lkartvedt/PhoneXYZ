@@ -11,6 +11,7 @@ import SwiftData
 struct ReportWebFlowView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    @EnvironmentObject private var appState: AppState
 
     enum PresentationContext {
         case reportTab        // never dismiss; stay on tab
@@ -38,7 +39,7 @@ struct ReportWebFlowView: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            Text("Report a Scam Call")
+            Text("report_header")
                 .font(.title2).bold()
 
             Text("Tap below to open the official complaint form.")
@@ -75,6 +76,7 @@ struct ReportWebFlowView: View {
 
                     Button {
                         if context == .modalFromLookup {
+                            appState.selectedTab = .impact
                             dismiss()
                         } else {
                             showHero = false
@@ -141,12 +143,11 @@ struct ReportWebFlowView: View {
     private func showHeroMessage() {
         let numberText = calledFromNumber ?? "that phone number"
 
-        heroMessage =
-    """
-    Thank you for reporting \(numberText) to the National Do Not Call Registry!
+        heroMessage = String(
+            format: NSLocalizedString("hero_message", comment: ""),
+            numberText
+        )
 
-    You are a hero for filing this incident! Your report has been entered into a secure online database available to civil and criminal law enforcement agencies. While the FTC does not resolve individual consumer problems, your complaint will help the agency investigate the company, and could lead to law enforcement action.
-    """
         showHero = true
     }
 
@@ -185,7 +186,7 @@ private struct ReportConfirmSheet: View {
                 }
             }
 
-            Text("Did you submit the report?")
+            Text("confirm_report_question")
                 .font(.title2).bold()
 
             if let number, !number.isEmpty {
@@ -204,7 +205,7 @@ private struct ReportConfirmSheet: View {
                 onSubmitted()
                 dismiss()
             } label: {
-                Text("Yes, I submitted it")
+                Text("yes_submitted")
                     .font(.system(size: 22, weight: .bold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
@@ -215,7 +216,7 @@ private struct ReportConfirmSheet: View {
                 onNotYet()
                 dismiss()
             } label: {
-                Text("Not yet")
+                Text("no_submitted")
                     .font(.title3)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 10)
